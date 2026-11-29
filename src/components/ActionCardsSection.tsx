@@ -102,7 +102,7 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
               aria-selected={selectedPillar === tab.id}
               aria-controls="pillar-cards-grid"
               onClick={() => setSelectedPillar(tab.id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F] ${
                 selectedPillar === tab.id
                   ? "bg-[#2F4A3F] text-[#DCE7DF] border border-[#94AE9F]/60 shadow-[0_0_12px_rgba(148,174,159,0.18)]"
                   : "text-[#94AE9F] hover:text-[#DCE7DF] border border-transparent"
@@ -200,8 +200,8 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
               <div className="mt-5 pt-4 border-t border-[#2F4A3F]/60 space-y-3">
                 {/* Metric Badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                  <div className="p-2.5 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/80">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+                  <div className="p-2.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/80">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                       Inhalation Cut
                     </span>
                     <span className="text-sm font-extrabold text-[#DCE7DF]">
@@ -209,8 +209,8 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
                     </span>
                   </div>
 
-                  <div className="p-2.5 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/80">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+                  <div className="p-2.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/80">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                       PM2.5 Saved
                     </span>
                     <span className="text-sm font-extrabold text-emerald-300">
@@ -219,17 +219,17 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
                   </div>
 
                   {item.impact.co2SavedKgPerWeek > 0 ? (
-                    <div className="p-2.5 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/80 col-span-2 sm:col-span-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+                    <div className="p-2.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/80 col-span-2 sm:col-span-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                         CO2 Avoided
                       </span>
-                      <span className="text-sm font-extrabold text-[#94AE9F]">
+                      <span className="text-sm font-extrabold text-[#DCE7DF]">
                         {item.impact.co2SavedKgPerWeek} kg/wk
                       </span>
                     </div>
                   ) : item.impact.pm25EmissionsAvoidedKgPerWeek > 0 ? (
-                    <div className="p-2.5 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/80 col-span-2 sm:col-span-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+                    <div className="p-2.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/80 col-span-2 sm:col-span-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                         Direct PM Avoided
                       </span>
                       <span className="text-sm font-extrabold text-amber-300">
@@ -237,11 +237,11 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
                       </span>
                     </div>
                   ) : (
-                    <div className="p-2.5 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/80 col-span-2 sm:col-span-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+                    <div className="p-2.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/80 col-span-2 sm:col-span-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                         Target Clean Air
                       </span>
-                      <span className="text-sm font-semibold text-[#94AE9F]">
+                      <span className="text-sm font-semibold text-[#DCE7DF]">
                         Sanctuary Zone
                       </span>
                     </div>
@@ -256,13 +256,13 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
                     }
                     aria-expanded={expandedWhyId === item.id}
                     aria-controls={`why-science-${item.id}`}
-                    className="text-[#94AE9F] hover:text-[#DCE7DF] flex items-center gap-1 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-[#94AE9F]/40 rounded-md px-1"
+                    className="text-[#94AE9F] hover:text-[#DCE7DF] flex items-center gap-1 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F] rounded-md px-1"
                   >
                     <span>{expandedWhyId === item.id ? "Hide Science" : "Why This Works"}</span>
                     {expandedWhyId === item.id ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
+                      <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                     ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
+                      <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                     )}
                   </button>
 
@@ -271,9 +271,9 @@ export const ActionCardsSection: React.FC<ActionCardsSectionProps> = ({
                       setActiveModalMetric({ metrics: item.impact, title: item.title })
                     }
                     aria-label={`Open direct impact calculation breakdown for ${item.title}`}
-                    className="text-[#DCE7DF] hover:text-white font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#2F4A3F]/50 border border-[#94AE9F]/40 hover:border-[#94AE9F] transition-all focus:outline-none focus:ring-2 focus:ring-[#94AE9F]/40"
+                    className="text-[#DCE7DF] hover:text-white font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#2F4A3F] border border-[#94AE9F]/50 hover:border-[#94AE9F] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F]"
                   >
-                    <Calculator className="h-3.5 w-3.5 text-[#94AE9F]" />
+                    <Calculator className="h-3.5 w-3.5 text-[#DCE7DF]" aria-hidden="true" />
                     <span>Direct Impact Math</span>
                   </button>
                 </div>

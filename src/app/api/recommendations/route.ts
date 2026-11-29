@@ -3,6 +3,11 @@ import { RecommendationsRequestSchema } from "@/types/airQuality";
 import { generateRecommendations } from "@/services/aiService";
 import { recommendationsRateLimiter, getClientIp } from "@/utils/rateLimiter";
 
+/**
+ * `POST /api/recommendations` route handler.
+ * Validates household profile and atmospheric payload with Zod, applies IP rate limiting,
+ * and synthesizes tailored 3-pillar recommendations backed by deterministic impact math.
+ */
 export async function POST(request: NextRequest) {
   const clientIp = getClientIp(request.headers);
   const rateLimit = recommendationsRateLimiter.check(clientIp);

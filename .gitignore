@@ -37,6 +37,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# demo recordings (keep local binary captures out of git history)
+/demo-video/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

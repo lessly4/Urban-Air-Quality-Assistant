@@ -112,17 +112,17 @@ export const ImpactMathModal: React.FC<ImpactMathModalProps> = ({
           <button
             onClick={onClose}
             aria-label="Close calculation breakdown"
-            className="p-1.5 rounded-lg text-[#94AE9F] hover:text-[#DCE7DF] hover:bg-[#2F4A3F] transition-colors focus:outline-none focus:ring-2 focus:ring-[#94AE9F]"
+            className="p-1.5 rounded-lg text-[#94AE9F] hover:text-[#DCE7DF] hover:bg-[#2F4A3F] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F]"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Content */}
         <div className="p-6 space-y-5 text-xs text-[#94AE9F] leading-relaxed">
           {actionTitle && (
-            <div className="p-3.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#557566] block mb-0.5">
+            <div className="p-3.5 rounded-xl bg-[#0F1A16]/75 border border-[#2F4A3F]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#94AE9F] block mb-0.5">
                 Active Intervention
               </span>
               <span className="text-sm font-semibold text-[#DCE7DF]">
@@ -134,8 +134,8 @@ export const ImpactMathModal: React.FC<ImpactMathModalProps> = ({
           {/* Specific Computed Numbers */}
           {impactMetrics && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-3 rounded-xl bg-[#0F1A16]/70 border border-[#94AE9F]/40">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+              <div className="p-3 rounded-xl bg-[#0F1A16]/75 border border-[#94AE9F]/40">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                   Exposure Cut
                 </span>
                 <span className="text-xl font-extrabold text-[#DCE7DF]">
@@ -143,34 +143,34 @@ export const ImpactMathModal: React.FC<ImpactMathModalProps> = ({
                 </span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+              <div className="p-3 rounded-xl bg-[#0F1A16]/75 border border-[#2F4A3F]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                   Dose Saved
                 </span>
                 <span className="text-xl font-extrabold text-emerald-300">
                   {impactMetrics.doseSavedUgPerDay} µg
                 </span>
-                <span className="text-[10px] text-[#557566] block">per person/day</span>
+                <span className="text-[10px] text-[#94AE9F] block">per person/day</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+              <div className="p-3 rounded-xl bg-[#0F1A16]/75 border border-[#2F4A3F]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                   CO2 Avoided
                 </span>
-                <span className="text-xl font-extrabold text-[#94AE9F]">
+                <span className="text-xl font-extrabold text-[#DCE7DF]">
                   {impactMetrics.co2SavedKgPerWeek} kg
                 </span>
-                <span className="text-[10px] text-[#557566] block">per week</span>
+                <span className="text-[10px] text-[#94AE9F] block">per week</span>
               </div>
 
-              <div className="p-3 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#557566] block">
+              <div className="p-3 rounded-xl bg-[#0F1A16]/75 border border-[#2F4A3F]">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#94AE9F] block">
                   PM2.5 Avoided
                 </span>
                 <span className="text-xl font-extrabold text-amber-300">
                   {Math.round(impactMetrics.pm25EmissionsAvoidedKgPerWeek * 1000)} g
                 </span>
-                <span className="text-[10px] text-[#557566] block">per week</span>
+                <span className="text-[10px] text-[#94AE9F] block">per week</span>
               </div>
             </div>
           )}
@@ -178,7 +178,7 @@ export const ImpactMathModal: React.FC<ImpactMathModalProps> = ({
           {/* Formula Callout */}
           {impactMetrics?.calculationFormula && (
             <div className="p-3.5 rounded-xl bg-[#0F1A16] text-[#DCE7DF] font-mono text-[11px] border border-[#2F4A3F]">
-              <span className="text-[#557566] block mb-1 font-sans text-[10px] uppercase font-bold tracking-wider">
+              <span className="text-[#94AE9F] block mb-1 font-sans text-[10px] uppercase font-bold tracking-wider">
                 Deterministic Governing Equation
               </span>
               <code>{impactMetrics.calculationFormula}</code>
@@ -191,9 +191,9 @@ export const ImpactMathModal: React.FC<ImpactMathModalProps> = ({
               <h4 className="text-xs font-bold text-[#DCE7DF] uppercase tracking-wider mb-2">
                 Input Parameters &amp; Heuristics
               </h4>
-              <div className="border border-[#2F4A3F] rounded-xl overflow-hidden bg-[#0F1A16]/60">
+              <div className="border border-[#2F4A3F] rounded-xl overflow-hidden bg-[#0F1A16]/70">
                 <table className="w-full text-left text-xs" aria-label="Variables and input parameters used in impact equation">
-                  <thead className="bg-[#2F4A3F]/50 text-[#DCE7DF] font-semibold border-b border-[#2F4A3F]">
+                  <thead className="bg-[#2F4A3F]/60 text-[#DCE7DF] font-semibold border-b border-[#2F4A3F]">
                     <tr>
                       <th scope="col" className="p-2.5">Variable</th>
                       <th scope="col" className="p-2.5">Model Value</th>
@@ -209,7 +209,7 @@ export const ImpactMathModal: React.FC<ImpactMathModalProps> = ({
                         <td className="p-2.5 font-mono text-[#94AE9F] font-semibold">
                           {String(val)}
                         </td>
-                        <td className="p-2.5 text-[#557566] text-[11px]">
+                        <td className="p-2.5 text-[#94AE9F] text-[11px]">
                           US EPA / WHO Air Quality Standard
                         </td>
                       </tr>

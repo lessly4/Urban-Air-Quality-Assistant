@@ -17,6 +17,10 @@ interface CachedAirData {
   timestamp: number;
 }
 
+/**
+ * Manages active location and household profile state, fetching live air quality,
+ * meteorology, and tailored recommendations with client memory caching and in-flight deduplication.
+ */
 export function useAirQuality(
   initialLocation: GeoLocation = DEFAULT_LOCATION,
   initialProfile: HouseholdProfile = DEFAULT_PROFILE

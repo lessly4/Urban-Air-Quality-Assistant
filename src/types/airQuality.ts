@@ -287,6 +287,13 @@ export const RecommendationsRequestSchema = z.object({
   locationName: z.string().optional().default("Current Location"),
 });
 
+// --- Dashboard Views ---
+export type DashboardViewId =
+  | "live_forecast"
+  | "action_plan"
+  | "community_math"
+  | "global_news";
+
 // --- Global Air Quality News ---
 export type NewsCategory = "AQI" | "Pollution" | "Health" | "Policy";
 
@@ -305,7 +312,20 @@ export const NewsArticleSchema = z.object({
   id: z.string(),
   title: z.string(),
   description: z.string(),
-  url: z.string().url(),
+  url: z
+    .string()
+    .url()
+    .refine(
+      (val) => {
+        try {
+          const parsed = new URL(val);
+          return parsed.protocol === "https:" || parsed.protocol === "http:";
+        } catch {
+          return false;
+        }
+      },
+      { message: "URL must use http or https protocol" }
+    ),
   imageUrl: z.string().nullable(),
   source: z.string(),
   publishedAt: z.string(),

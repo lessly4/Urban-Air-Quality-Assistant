@@ -11,6 +11,11 @@ const GeocodeQuerySchema = z.object({
     .max(100, "Search query is too long"),
 });
 
+/**
+ * `GET /api/geocode` route handler.
+ * Validates query length with Zod, enforces IP rate limiting, and resolves matching
+ * global city coordinates via Open-Meteo Geocoding API.
+ */
 export async function GET(request: NextRequest) {
   const clientIp = getClientIp(request.headers);
   const rateLimit = geocodeRateLimiter.check(clientIp);

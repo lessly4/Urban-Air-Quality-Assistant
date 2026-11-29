@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { Search, MapPin, RefreshCw, Wind, AlertTriangle, ShieldCheck, X } from "lucide-react";
+import { PRESET_CITIES } from "@/config/constants";
 import { GeoLocation } from "@/types/airQuality";
 
 interface AirQualityHeaderProps {
@@ -12,14 +13,6 @@ interface AirQualityHeaderProps {
   lastUpdated?: string;
   inversionDetected?: boolean;
 }
-
-const PRESET_CITIES: GeoLocation[] = [
-  { name: "Delhi", country: "India", latitude: 28.65195, longitude: 77.23149, timezone: "Asia/Kolkata", countryCode: "IN" },
-  { name: "Lahore", country: "Pakistan", latitude: 31.558, longitude: 74.3507, timezone: "Asia/Karachi", countryCode: "PK" },
-  { name: "Beijing", country: "China", latitude: 39.9075, longitude: 116.3972, timezone: "Asia/Shanghai", countryCode: "CN" },
-  { name: "Salt Lake City", country: "United States", latitude: 40.7608, longitude: -111.891, timezone: "America/Denver", countryCode: "US" },
-  { name: "London", country: "United Kingdom", latitude: 51.5085, longitude: -0.1257, timezone: "Europe/London", countryCode: "GB" },
-];
 
 export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
   currentLocationName,
@@ -113,7 +106,7 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
           <div className="flex items-center gap-2.5 w-full md:w-auto">
             <div className="relative flex-1 md:w-80" ref={dropdownRef}>
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#557566]" aria-hidden="true" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#94AE9F]" aria-hidden="true" />
                 <input
                   type="text"
                   role="combobox"
@@ -131,7 +124,7 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
                     }
                   }}
                   onFocus={() => results.length > 0 && setIsOpen(true)}
-                  className="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-[#2F4A3F] bg-[#1C2E27]/70 text-[#DCE7DF] placeholder-[#557566] focus:outline-none focus:border-[#94AE9F] focus:ring-2 focus:ring-[#94AE9F]/30 transition-all shadow-inner"
+                  className="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-[#2F4A3F] bg-[#1C2E27]/75 text-[#DCE7DF] placeholder-[#94AE9F]/80 focus-visible:outline-none focus-visible:border-[#94AE9F] focus-visible:ring-2 focus-visible:ring-[#94AE9F] transition-all shadow-inner"
                   aria-label="Search city location"
                 />
                 {searchQuery && !isSearching && (
@@ -143,9 +136,9 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
                       setIsOpen(false);
                     }}
                     aria-label="Clear search"
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#557566] hover:text-[#DCE7DF] transition-colors"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#94AE9F] hover:text-[#DCE7DF] rounded transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F]"
                   >
-                    <X className="h-3.5 w-3.5" />
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 )}
                 {isSearching && (
@@ -163,7 +156,7 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
                   aria-label="Matching locations"
                   className="absolute top-full left-0 right-0 mt-1.5 bg-[#1C2E27]/95 backdrop-blur-xl rounded-xl shadow-[0_12px_36px_rgba(0,0,0,0.55)] border border-[#2F4A3F] py-1.5 z-50 max-h-64 overflow-y-auto"
                 >
-                  <div className="px-3 py-1 text-[10px] font-semibold text-[#557566] uppercase tracking-wider" aria-hidden="true">
+                  <div className="px-3 py-1 text-[10px] font-semibold text-[#94AE9F] uppercase tracking-wider" aria-hidden="true">
                     Matching Locations
                   </div>
                   {results.map((item, idx) => (
@@ -172,22 +165,22 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
                       role="option"
                       aria-selected={false}
                       onClick={() => handleSelect(item)}
-                      className="w-full text-left px-3 py-2 text-sm flex items-center justify-between hover:bg-[#2F4A3F]/60 transition-colors group"
+                      className="w-full text-left px-3 py-2 text-sm flex items-center justify-between hover:bg-[#2F4A3F]/70 transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#94AE9F]"
                     >
                       <div className="flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-[#94AE9F] group-hover:text-[#DCE7DF] group-hover:scale-110 transition-all" />
+                        <MapPin className="h-4 w-4 text-[#94AE9F] group-hover:text-[#DCE7DF] group-hover:scale-110 transition-all" aria-hidden="true" />
                         <div>
                           <span className="font-medium text-[#DCE7DF]">
                             {item.name}
                           </span>
                           {item.admin1 && (
-                            <span className="text-xs text-[#94AE9F]/70 ml-1.5">
+                            <span className="text-xs text-[#94AE9F] ml-1.5">
                               ({item.admin1})
                             </span>
                           )}
                         </div>
                       </div>
-                      <span className="text-xs font-medium text-[#557566] group-hover:text-[#94AE9F]">
+                      <span className="text-xs font-medium text-[#94AE9F] group-hover:text-[#DCE7DF]">
                         {item.country}
                       </span>
                     </button>
@@ -200,10 +193,10 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
             <button
               onClick={onRefresh}
               disabled={isRefreshing}
-              className="px-3.5 py-2 rounded-xl border border-[#2F4A3F] bg-[#1C2E27]/70 text-[#DCE7DF] hover:border-[#94AE9F] hover:bg-[#2F4A3F]/50 text-xs font-medium flex items-center gap-1.5 transition-all disabled:opacity-50 focus:outline-none focus:ring-2 focus:ring-[#94AE9F]/40"
+              className="px-3.5 py-2 rounded-xl border border-[#2F4A3F] bg-[#1C2E27]/75 text-[#DCE7DF] hover:border-[#94AE9F] hover:bg-[#2F4A3F]/60 text-xs font-medium flex items-center gap-1.5 transition-all disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F]"
               title="Refresh live data"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-[#94AE9F] ${isRefreshing ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-[#94AE9F] ${isRefreshing ? "animate-spin" : ""}`} aria-hidden="true" />
               <span className="hidden sm:inline">Updated {formattedTime}</span>
             </button>
           </div>
@@ -211,9 +204,9 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
 
         {/* Quick presets & live banner pill */}
         <div className="mt-3 pt-2.5 border-t border-[#2F4A3F]/50 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-semibold text-[#557566] mr-1 flex items-center gap-1">
-              <MapPin className="h-3 w-3 text-[#94AE9F]" />
+          <div role="group" aria-label="Preset smog hotspot cities" className="flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-semibold text-[#94AE9F] mr-1 flex items-center gap-1">
+              <MapPin className="h-3 w-3 text-[#94AE9F]" aria-hidden="true" />
               Hotspots:
             </span>
             {PRESET_CITIES.map((city) => {
@@ -222,10 +215,11 @@ export const AirQualityHeader: React.FC<AirQualityHeaderProps> = ({
                 <button
                   key={city.name}
                   onClick={() => onSelectLocation(city)}
-                  className={`text-xs px-3 py-1 rounded-full font-medium transition-all border ${
+                  aria-pressed={isActive}
+                  className={`text-xs px-3 py-1 rounded-full font-medium transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F] ${
                     isActive
-                      ? "bg-[#2F4A3F]/70 text-[#DCE7DF] border-[#94AE9F] shadow-[0_0_12px_rgba(148,174,159,0.22)]"
-                      : "bg-[#1C2E27]/60 text-[#94AE9F] border-[#2F4A3F]/80 hover:border-[#557566] hover:text-[#DCE7DF]"
+                      ? "bg-[#2F4A3F] text-[#DCE7DF] border-[#94AE9F] shadow-[0_0_12px_rgba(148,174,159,0.22)]"
+                      : "bg-[#1C2E27]/75 text-[#94AE9F] border-[#2F4A3F] hover:border-[#94AE9F]/70 hover:text-[#DCE7DF]"
                   }`}
                 >
                   {city.name}
