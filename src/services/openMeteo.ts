@@ -6,9 +6,6 @@ import {
   SafetyLevel,
 } from "../types/airQuality";
 
-/**
- * Searches global locations matching a city or neighborhood query via Open-Meteo Geocoding API.
- */
 export async function searchCities(query: string): Promise<GeoLocation[]> {
   if (!query || query.trim().length < 2) return [];
 
@@ -57,9 +54,6 @@ export async function searchCities(query: string): Promise<GeoLocation[]> {
   }
 }
 
-/**
- * Maps a numeric US EPA AQI value to its official hazard category and display color.
- */
 export function classifyAQI(aqiValue: number): { category: AQICategory; color: string } {
   if (aqiValue <= 50) return { category: "Good", color: "#10b981" };
   if (aqiValue <= 100) return { category: "Moderate", color: "#eab308" };
@@ -70,10 +64,6 @@ export function classifyAQI(aqiValue: number): { category: AQICategory; color: s
   return { category: "Hazardous", color: "#7f1d1d" };
 }
 
-/**
- * Detects atmospheric thermal inversion trapping conditions from surface PM2.5,
- * 10m wind speed, and planetary boundary layer height.
- */
 export function detectInversion(
   pm25: number,
   windSpeed: number, // m/s
@@ -116,9 +106,6 @@ export function detectInversion(
   };
 }
 
-/**
- * Fetches live and 36-hour forecast air quality and meteorological telemetry from Open-Meteo.
- */
 export async function fetchAirQualityAndWeather(
   latitude: number,
   longitude: number,

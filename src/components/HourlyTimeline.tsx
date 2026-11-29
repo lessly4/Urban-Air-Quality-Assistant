@@ -123,17 +123,8 @@ export const HourlyTimeline: React.FC<HourlyTimelineProps> = ({
       </div>
 
       {/* Scrollable Rounded Hourly Bar Chart */}
-      <div
-        role="img"
-        aria-label={`24-hour PM2.5 bar chart summary: cleanest solar mixing hour at ${formatHourLabel(safestHour.time)} with ${Math.round(safestHour.pm25)} micrograms per cubic meter; peak concentration at ${formatHourLabel(worstHour.time)} with ${Math.round(worstHour.pm25)} micrograms per cubic meter.`}
-        className="sr-only"
-      />
       <div className="mt-2 overflow-x-auto pb-2">
-        <div
-          role="group"
-          aria-label="Hourly PM2.5 forecast bars"
-          className="flex items-end gap-1.5 min-w-[680px] h-52 pt-7 px-1"
-        >
+        <div className="flex items-end gap-1.5 min-w-[680px] h-52 pt-7 px-1">
           {displayHours.map((hour, idx) => {
             const heightPercent = Math.max(12, Math.round((hour.pm25 / maxPM25) * 100));
             const color = getSafetyColor(hour.safetyLevel, hour.isTrappingWindow);
@@ -147,7 +138,7 @@ export const HourlyTimeline: React.FC<HourlyTimelineProps> = ({
                 onClick={() => setSelectedHourIndex(isSelected ? null : idx)}
                 aria-label={`${formatHourLabel(hour.time)}: PM2.5 ${Math.round(hour.pm25)} micrograms per cubic meter, safety rating ${hour.safetyLevel}${hour.isTrappingWindow ? ", winter inversion trap" : ""}`}
                 aria-pressed={isSelected}
-                className={`flex-1 flex flex-col items-center justify-end h-full group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F] transition-all rounded-xl p-1 ${
+                className={`flex-1 flex flex-col items-center justify-end h-full group focus:outline-none transition-all rounded-xl p-1 ${
                   isSelected
                     ? "bg-[#2F4A3F]/50 ring-2 ring-[#94AE9F]"
                     : isSafest
@@ -164,7 +155,7 @@ export const HourlyTimeline: React.FC<HourlyTimelineProps> = ({
                     </span>
                   )}
                   {isWorst && !isSafest && (
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-950/80 text-rose-200 border border-rose-500/40">
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-rose-950/80 text-rose-300 border border-rose-500/40">
                       Peak
                     </span>
                   )}
@@ -184,7 +175,7 @@ export const HourlyTimeline: React.FC<HourlyTimelineProps> = ({
                 </span>
 
                 {/* Time label */}
-                <span className="text-[10px] font-medium text-[#94AE9F] mt-0.5">
+                <span className="text-[10px] font-medium text-[#557566] mt-0.5">
                   {formatHourLabel(hour.time)}
                 </span>
               </button>
@@ -211,40 +202,40 @@ export const HourlyTimeline: React.FC<HourlyTimelineProps> = ({
             </div>
             <button
               onClick={() => setSelectedHourIndex(null)}
-              className="text-xs text-[#94AE9F] hover:text-[#DCE7DF] transition-colors rounded px-2 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F]"
+              className="text-xs text-[#94AE9F] hover:text-[#DCE7DF] transition-colors"
             >
               Close Details
             </button>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3 text-xs">
-            <div className="p-2.5 rounded-lg bg-[#1C2E27]/65 border border-[#2F4A3F]/70">
-              <span className="text-[#94AE9F] text-[11px] block">PM2.5 Concentration</span>
+            <div className="p-2.5 rounded-lg bg-[#1C2E27]/60 border border-[#2F4A3F]/70">
+              <span className="text-[#557566] text-[11px] block">PM2.5 Concentration</span>
               <span className="text-base font-bold text-[#DCE7DF]">
                 {Math.round(selectedHour.pm25)} µg/m³
               </span>
             </div>
 
-            <div className="p-2.5 rounded-lg bg-[#1C2E27]/65 border border-[#2F4A3F]/70">
-              <span className="text-[#94AE9F] text-[11px] block">Surface Wind</span>
+            <div className="p-2.5 rounded-lg bg-[#1C2E27]/60 border border-[#2F4A3F]/70">
+              <span className="text-[#557566] text-[11px] block">Surface Wind</span>
               <span className="text-base font-bold text-[#DCE7DF] flex items-center gap-1">
-                <Wind className="h-3.5 w-3.5 text-[#94AE9F]" aria-hidden="true" />
+                <Wind className="h-3.5 w-3.5 text-[#94AE9F]" />
                 {selectedHour.windSpeed} m/s
               </span>
             </div>
 
-            <div className="p-2.5 rounded-lg bg-[#1C2E27]/65 border border-[#2F4A3F]/70">
-              <span className="text-[#94AE9F] text-[11px] block">Boundary Mixing Lid</span>
+            <div className="p-2.5 rounded-lg bg-[#1C2E27]/60 border border-[#2F4A3F]/70">
+              <span className="text-[#557566] text-[11px] block">Boundary Mixing Lid</span>
               <span className="text-base font-bold text-[#DCE7DF] flex items-center gap-1">
-                <Layers className="h-3.5 w-3.5 text-[#94AE9F]" aria-hidden="true" />
+                <Layers className="h-3.5 w-3.5 text-[#94AE9F]" />
                 {selectedHour.boundaryLayerHeight} m
               </span>
             </div>
 
-            <div className="p-2.5 rounded-lg bg-[#1C2E27]/65 border border-[#2F4A3F]/70">
-              <span className="text-[#94AE9F] text-[11px] block">Temperature</span>
+            <div className="p-2.5 rounded-lg bg-[#1C2E27]/60 border border-[#2F4A3F]/70">
+              <span className="text-[#557566] text-[11px] block">Temperature</span>
               <span className="text-base font-bold text-[#DCE7DF] flex items-center gap-1">
-                <Thermometer className="h-3.5 w-3.5 text-[#94AE9F]" aria-hidden="true" />
+                <Thermometer className="h-3.5 w-3.5 text-[#94AE9F]" />
                 {Math.round(selectedHour.temperature)}°C
               </span>
             </div>

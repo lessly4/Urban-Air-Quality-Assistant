@@ -56,15 +56,11 @@ export const InversionAlertBanner: React.FC<InversionAlertBannerProps> = ({
             onClick={() => setIsExpanded(!isExpanded)}
             aria-expanded={isExpanded}
             aria-controls="inversion-breakdown"
-            className="text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#2F4A3F] bg-[#0F1A16]/75 text-[#DCE7DF] hover:border-[#94AE9F] hover:bg-[#2F4A3F]/60 flex items-center gap-1.5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#94AE9F]"
+            className="text-xs font-semibold px-3.5 py-2 rounded-xl border border-[#2F4A3F] bg-[#0F1A16]/70 text-[#DCE7DF] hover:border-[#94AE9F] hover:bg-[#2F4A3F]/50 flex items-center gap-1.5 transition-all focus:outline-none focus:ring-2 focus:ring-[#94AE9F]/40"
           >
-            <Info className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+            <Info className="h-3.5 w-3.5 text-amber-400" />
             <span>{isExpanded ? "Hide Science Breakdown" : "Why Is This Happening?"}</span>
-            {isExpanded ? (
-              <ChevronUp className="h-3.5 w-3.5 text-[#94AE9F]" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5 text-[#94AE9F]" aria-hidden="true" />
-            )}
+            {isExpanded ? <ChevronUp className="h-3.5 w-3.5 text-[#94AE9F]" /> : <ChevronDown className="h-3.5 w-3.5 text-[#94AE9F]" />}
           </button>
         </div>
       </div>

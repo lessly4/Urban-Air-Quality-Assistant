@@ -79,9 +79,6 @@ export interface CalculationContext {
   troughHourStr: string;
 }
 
-/**
- * Scans an hourly air quality series to locate peak pollution and cleanest trough windows.
- */
 export function analyzeHourlyExtremes(hourly: HourlyAirQuality[]) {
   if (!hourly || hourly.length === 0) {
     return {
@@ -212,9 +209,6 @@ export function calculateCommuteShiftImpact(ctx: CalculationContext): ImpactMetr
   };
 }
 
-/**
- * Deterministically computes indoor PM2.5 dose reduction when upgrading home air filtration.
- */
 export function calculateIndoorAirPurificationImpact(ctx: CalculationContext): ImpactMetrics {
   const { profile, currentAQ } = ctx;
   const outdoorPM25 = Math.max(35, currentAQ.pm25);
@@ -269,9 +263,6 @@ export function calculateIndoorAirPurificationImpact(ctx: CalculationContext): I
   };
 }
 
-/**
- * Deterministically computes weekly CO2 and direct PM2.5 emission avoidance from clean fuel swaps.
- */
 export function calculateCleanEnergyFuelImpact(ctx: CalculationContext): ImpactMetrics {
   const { profile, currentAQ } = ctx;
 
@@ -341,9 +332,6 @@ export function calculateCleanEnergyFuelImpact(ctx: CalculationContext): ImpactM
   };
 }
 
-/**
- * Aggregates household dose and emission savings and scales them across a 1,000-home neighborhood.
- */
 export function aggregateCommunityImpact(
   recommendations: RecommendationItem[]
 ): CommunityAggregatedImpact {

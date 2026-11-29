@@ -9,11 +9,6 @@ const AirQualityQuerySchema = z.object({
   timezone: z.string().trim().max(100).optional().default("auto"),
 });
 
-/**
- * `GET /api/air-quality` route handler.
- * Validates latitude/longitude bounds with Zod, enforces IP rate limiting,
- * and returns live plus 24-hour forecast meteorology & AQI data.
- */
 export async function GET(request: NextRequest) {
   const clientIp = getClientIp(request.headers);
   const rateLimit = airQualityRateLimiter.check(clientIp);

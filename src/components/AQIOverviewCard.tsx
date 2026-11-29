@@ -82,7 +82,7 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
       {/* Header */}
       <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#2F4A3F]/60">
         <div>
-          <span className="text-[11px] font-semibold text-[#94AE9F] uppercase tracking-wider">
+          <span className="text-[11px] font-semibold text-[#557566] uppercase tracking-wider">
             Current Air Quality • {locationName}
           </span>
           <div className="flex items-center gap-2.5 mt-1 flex-wrap">
@@ -102,20 +102,20 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
       {/* Central Radial AQI Gauge flanked by PM2.5 and PM10 */}
       <div className="my-6 grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
         {/* Left: PM2.5 */}
-        <div className="p-3.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/70 flex flex-col justify-center">
+        <div className="p-3.5 rounded-xl bg-[#0F1A16]/60 border border-[#2F4A3F]/70 flex flex-col justify-center">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold text-[#94AE9F]">
               PM2.5 (Fine Soot)
             </span>
-            <Activity className="h-3.5 w-3.5 text-rose-400" aria-hidden="true" />
+            <Activity className="h-3.5 w-3.5 text-rose-400" />
           </div>
           <div className="mt-1.5 flex items-baseline gap-1.5">
             <span className="text-2xl font-extrabold text-[#DCE7DF]">
               {Math.round(currentAQ.pm25)}
             </span>
-            <span className="text-xs text-[#94AE9F] font-medium">µg/m³</span>
+            <span className="text-xs text-[#557566] font-medium">µg/m³</span>
           </div>
-          <span className="text-[11px] font-medium text-rose-300 mt-0.5">
+          <span className="text-[11px] font-medium text-rose-400 mt-0.5">
             {pm25Multiple}x WHO limit
           </span>
         </div>
@@ -123,8 +123,6 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
         {/* Center: Radial AQI Dial */}
         <div className="flex flex-col items-center justify-center relative py-2">
           <div
-            role="img"
-            aria-label={`US AQI radial gauge: ${currentAQ.aqi} out of 500, category ${currentAQ.aqiCategory}, dominant pollutant ${currentAQ.dominantPollutant}.`}
             className="relative flex items-center justify-center w-40 h-40 rounded-full"
             style={{
               boxShadow: `0 0 38px ${meta.glow}`,
@@ -172,7 +170,7 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
             </svg>
 
             {/* Center Numeric Readout */}
-            <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center text-center">
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
               <span className="text-4xl font-black tracking-tight text-[#DCE7DF]">
                 {currentAQ.aqi}
               </span>
@@ -181,26 +179,26 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
               </span>
             </div>
           </div>
-          <span className="text-[11px] text-[#94AE9F] font-medium -mt-2">
+          <span className="text-[11px] text-[#557566] font-medium -mt-2">
             0 – 500 EPA Scale
           </span>
         </div>
 
         {/* Right: PM10 */}
-        <div className="p-3.5 rounded-xl bg-[#0F1A16]/70 border border-[#2F4A3F]/70 flex flex-col justify-center">
+        <div className="p-3.5 rounded-xl bg-[#0F1A16]/60 border border-[#2F4A3F]/70 flex flex-col justify-center">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-semibold text-[#94AE9F]">
               PM10 (Coarse Dust)
             </span>
-            <Activity className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+            <Activity className="h-3.5 w-3.5 text-amber-400" />
           </div>
           <div className="mt-1.5 flex items-baseline gap-1.5">
             <span className="text-2xl font-extrabold text-[#DCE7DF]">
               {Math.round(currentAQ.pm10)}
             </span>
-            <span className="text-xs text-[#94AE9F] font-medium">µg/m³</span>
+            <span className="text-xs text-[#557566] font-medium">µg/m³</span>
           </div>
-          <span className="text-[11px] font-medium text-amber-300 mt-0.5">
+          <span className="text-[11px] font-medium text-amber-400 mt-0.5">
             {pm10Multiple}x WHO limit
           </span>
         </div>
@@ -208,29 +206,29 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
 
       {/* Meteorological & Dispersion Micro-Cards */}
       <div>
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#94AE9F] block mb-2.5">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#557566] block mb-2.5">
           Atmospheric &amp; Dispersion Telemetry
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           {/* Wind Speed */}
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/60">
-            <Wind className={`h-4 w-4 shrink-0 ${currentAQ.windSpeed < 2.0 ? "text-amber-300" : "text-[#94AE9F]"}`} aria-hidden="true" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/55 border border-[#2F4A3F]/60">
+            <Wind className={`h-4 w-4 shrink-0 ${currentAQ.windSpeed < 2.0 ? "text-amber-400" : "text-[#94AE9F]"}`} />
             <div>
-              <div className="text-[10px] text-[#94AE9F] font-medium">Wind Speed</div>
+              <div className="text-[10px] text-[#557566] font-medium">Wind Speed</div>
               <div className="text-xs font-bold text-[#DCE7DF]">
                 {currentAQ.windSpeed} m/s
               </div>
               {currentAQ.windSpeed < 2.0 && (
-                <span className="text-[10px] text-amber-300 block leading-tight">Stagnant</span>
+                <span className="text-[10px] text-amber-400 block leading-tight">Stagnant</span>
               )}
             </div>
           </div>
 
           {/* Humidity */}
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/60">
-            <Droplets className="h-4 w-4 text-[#94AE9F] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/55 border border-[#2F4A3F]/60">
+            <Droplets className="h-4 w-4 text-[#94AE9F] shrink-0" />
             <div>
-              <div className="text-[10px] text-[#94AE9F] font-medium">Humidity</div>
+              <div className="text-[10px] text-[#557566] font-medium">Humidity</div>
               <div className="text-xs font-bold text-[#DCE7DF]">
                 {Math.round(currentAQ.relativeHumidity)}%
               </div>
@@ -238,24 +236,24 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
           </div>
 
           {/* Boundary Layer Height */}
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/60">
-            <Layers className={`h-4 w-4 shrink-0 ${currentAQ.boundaryLayerHeight < 450 ? "text-rose-300" : "text-emerald-300"}`} aria-hidden="true" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/55 border border-[#2F4A3F]/60">
+            <Layers className={`h-4 w-4 shrink-0 ${currentAQ.boundaryLayerHeight < 450 ? "text-rose-400" : "text-emerald-400"}`} />
             <div>
-              <div className="text-[10px] text-[#94AE9F] font-medium">Boundary Layer</div>
+              <div className="text-[10px] text-[#557566] font-medium">Boundary Layer</div>
               <div className="text-xs font-bold text-[#DCE7DF]">
                 {currentAQ.boundaryLayerHeight} m
               </div>
               {currentAQ.boundaryLayerHeight < 450 && (
-                <span className="text-[10px] text-rose-300 block leading-tight">Trapped Lid</span>
+                <span className="text-[10px] text-rose-400 block leading-tight">Trapped Lid</span>
               )}
             </div>
           </div>
 
           {/* Temperature */}
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/60">
-            <Thermometer className="h-4 w-4 text-[#94AE9F] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/55 border border-[#2F4A3F]/60">
+            <Thermometer className="h-4 w-4 text-[#94AE9F] shrink-0" />
             <div>
-              <div className="text-[10px] text-[#94AE9F] font-medium">Temperature</div>
+              <div className="text-[10px] text-[#557566] font-medium">Temperature</div>
               <div className="text-xs font-bold text-[#DCE7DF]">
                 {Math.round(currentAQ.temperature)}°C
               </div>
@@ -263,10 +261,10 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
           </div>
 
           {/* Pressure */}
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/60">
-            <Gauge className="h-4 w-4 text-[#94AE9F] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/55 border border-[#2F4A3F]/60">
+            <Gauge className="h-4 w-4 text-[#557566] shrink-0" />
             <div>
-              <div className="text-[10px] text-[#94AE9F] font-medium">Pressure</div>
+              <div className="text-[10px] text-[#557566] font-medium">Pressure</div>
               <div className="text-xs font-bold text-[#DCE7DF]">
                 {Math.round(currentAQ.surfacePressure)} hPa
               </div>
@@ -274,10 +272,10 @@ export const AQIOverviewCard: React.FC<AQIOverviewCardProps> = ({
           </div>
 
           {/* NO2 */}
-          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/65 border border-[#2F4A3F]/60">
-            <ShieldAlert className="h-4 w-4 text-[#94AE9F] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#0F1A16]/55 border border-[#2F4A3F]/60">
+            <ShieldAlert className="h-4 w-4 text-[#94AE9F] shrink-0" />
             <div>
-              <div className="text-[10px] text-[#94AE9F] font-medium">NO2 (Traffic)</div>
+              <div className="text-[10px] text-[#557566] font-medium">NO2 (Traffic)</div>
               <div className="text-xs font-bold text-[#DCE7DF]">
                 {Math.round(currentAQ.no2)} µg/m³
               </div>

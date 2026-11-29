@@ -1,8 +1,5 @@
-import { DashboardViewId, GeoLocation, HouseholdProfile } from "@/types/airQuality";
+import { GeoLocation, HouseholdProfile } from "@/types/airQuality";
 
-/**
- * Default fallback city loaded on initial dashboard mount.
- */
 export const DEFAULT_LOCATION: GeoLocation = {
   name: "Delhi",
   country: "India",
@@ -13,9 +10,6 @@ export const DEFAULT_LOCATION: GeoLocation = {
   countryCode: "IN",
 };
 
-/**
- * Baseline household profile reflecting elevated winter smog risk.
- */
 export const DEFAULT_PROFILE: HouseholdProfile = {
   vulnerabilities: ["children", "asthma_respiratory"],
   commuteMode: "two_wheeler_open",
@@ -27,9 +21,6 @@ export const DEFAULT_PROFILE: HouseholdProfile = {
   roomSizeM2: 30,
 };
 
-/**
- * Curated global winter-smog hotspots for one-click comparison.
- */
 export const PRESET_CITIES: GeoLocation[] = [
   {
     name: "Delhi",
@@ -73,46 +64,8 @@ export const PRESET_CITIES: GeoLocation[] = [
   },
 ];
 
-/**
- * Cache TTL and Next.js ISR revalidation intervals across client and API layers.
- */
 export const CACHE_CONFIG = {
   clientMemoryTtlMs: 2 * 60 * 1000, // 2 minutes client-side memory cache
   serverGeocodeRevalidateSec: 3600, // 1 hour server cache
   serverAirQualityRevalidateSec: 300, // 5 minutes server cache
-  serverNewsRevalidateSec: 900, // 15 minutes server news cache
-  serverNewsStaleWhileRevalidateSec: 1800,
-} as const;
-
-/**
- * News API defaults, topic filters, and relevance scoring constants.
- */
-export const NEWS_CONFIG = {
-  defaultGlobalQuery: '("air quality" OR "air pollution" OR PM2.5 OR smog OR AQI)',
-  defaultGlobalRssQuery: "air quality OR PM2.5 OR urban smog OR air pollution",
-  maxArticlesPerFeed: 9,
-  maxRssItemsToScan: 12,
-  relevanceKeywords: [
-    "aqi",
-    "pm2.5",
-    "pm10",
-    "air quality",
-    "air pollution",
-    "smog",
-    "particulate",
-    "clean air",
-    "respiratory",
-    "inversion",
-    "emissions",
-  ] as readonly string[],
-} as const;
-
-/**
- * Top-level segmented dashboard navigation view definitions.
- */
-export const DASHBOARD_VIEWS: readonly { id: DashboardViewId; label: string }[] = [
-  { id: "live_forecast", label: "Live Air & Forecast" },
-  { id: "action_plan", label: "Personalized Action Plan" },
-  { id: "community_math", label: "Community & Impact Math" },
-  { id: "global_news", label: "Global Air News" },
-] as const;
+};
