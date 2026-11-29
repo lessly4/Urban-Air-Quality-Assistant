@@ -20,6 +20,9 @@ import {
   ImpactMetrics,
 } from "@/types/airQuality";
 import { ImpactMathModal } from "./ImpactMathModal";
+import { PillarTabs } from "./ActionCardsSection/PillarTabs";
+import { GeneratorBadge } from "./ActionCardsSection/GeneratorBadge";
+import { RecommendationCard } from "./ActionCardsSection/RecommendationCard";
 
 interface ActionCardsSectionProps {
   recommendations: RecommendationItem[];
